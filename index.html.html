@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÉKLA/ — Vitres & Façades</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0c0e;
+      --dark: #0f1215;
+      --card: #13171c;
+      --border: rgba(255,255,255,0.07);
+      --cyan: #3ecfcf;
+      --cyan-dim: rgba(62,207,207,0.12);
+      --white: #f0f2f4;
+      --muted: #6b7280;
+      --text: #c9d1da;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(10,12,14,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+      color: var(--white);
+    }
+    .logo span { color: var(--cyan); }
+
+    .nav-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--cyan);
+      color: #0a0c0e !important;
+      padding: 9px 22px !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; color: #0a0c0e !important; }
+
+    /* ─── HERO ─── */
+    #accueil {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(62,207,207,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(52px, 8vw, 100px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      max-width: 800px;
+      margin-bottom: 32px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #0a0c0e;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 15px 32px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      font-weight: 500;
+      font-size: 14px;
+      padding: 14px 30px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: border-color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); transform: translateY(-1px); }
+
+    .hero-badge {
+      margin-top: 72px;
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .badge-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .badge-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+    .badge-num span { color: var(--cyan); }
+    .badge-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 48px;
+      background: var(--border);
+      align-self: center;
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 100px 48px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ─── ABOUT ─── */
+    #apropos {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 48px;
+      position: relative;
+    }
+
+    .about-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 60px;
+      background: var(--cyan);
+    }
+
+    .about-quote {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+    }
+    .about-quote em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    .about-desc {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(62,207,207,0.2);
+      padding: 6px 14px;
+    }
+
+    .about-location {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .about-location svg { color: var(--cyan); flex-shrink: 0; }
+
+    /* ─── SERVICES ─── */
+    #services {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 48px;
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: default;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .service-row:first-child { border-top: 1px solid var(--border); }
+
+    .service-row::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 0; height: 1px;
+      background: var(--cyan);
+      transition: width 0.4s ease;
+    }
+    .service-row:hover::after { width: 100%; }
+
+    .service-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .service-icon {
+      width: 42px; height: 42px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(62,207,207,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .service-icon svg { color: var(--cyan); }
+
+    .service-body { display: flex; align-items: center; gap: 20px; }
+
+    .service-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+    .service-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .service-arrow {
+      color: var(--muted);
+      font-size: 20px;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .service-row:hover .service-arrow { color: var(--cyan); transform: translateX(4px); }
+
+    /* ─── QUOTE ─── */
+    #devis {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+    }
+
+    .quote-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .quote-form {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      padding: 14px 18px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    select option { background: var(--card); }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .form-submit {
+      margin-top: 8px;
+    }
+
+    .form-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+    .form-note span { color: var(--cyan); }
+
+    .form-success {
+      display: none;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(62,207,207,0.3);
+      padding: 20px 24px;
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 48px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 56px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .contact-item-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-item-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .contact-item-value a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item-value a:hover { color: var(--cyan); }
+
+    .contact-social {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .social-link {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 16px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .contact-cta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-cta-box::before {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(62,207,207,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-cta-box .section-title { font-size: 32px; margin-bottom: 16px; }
+    .contact-cta-box .section-sub { margin-bottom: 32px; font-size: 15px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--cyan); }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      section, #services, #contact { padding: 72px 24px; }
+      #accueil { padding: 100px 24px 64px; }
+      .about-grid, .contact-grid, .form-row { grid-template-columns: 1fr; gap: 40px; }
+      .hero-badge { gap: 32px; }
+      .hero-divider { display: none; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      footer { padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+      .service-row { grid-template-columns: 40px 1fr auto; gap: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">ÉKLA<span>/</span></div>
+    <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#devis" class="nav-cta">Devis gratuit</a></li>
+    </ul>
+    <div class="nav-tag">Vitres & Façades</div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="accueil">
+    <div class="hero-glow"></div>
+    <p class="hero-eyebrow">Québec & environs</p>
+    <h1 class="hero-title">Le verre,<br>parfaitement<br><em>clair.</em></h1>
+    <p class="hero-sub">4 services. 1 seul standard : impeccable. On s'occupe de tout ce qui touche au verre et à l'étanchéité de votre propriété.</p>
+    <div class="hero-actions">
+      <a href="#devis" class="btn-primary">Devis gratuit — sous 24h</a>
+      <a href="#services" class="btn-ghost">Nos services</a>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-item">
+        <div class="badge-num">4<span>/</span></div>
+        <div class="badge-label">Services offerts</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="badge-item">
+        <div class="badge-num">24<span>h</span></div>
+        <div class="badge-label">Délai de réponse</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="badge-item">
+        <div class="badge-num">100<span>%</span></div>
+        <div class="badge-label">Sans traces</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-box">
+          <div class="about-quote">On s'occupe de tout ce qui touche au verre et à l'<em>étanchéité</em> de votre propriété.</div>
+          <p class="about-desc">Chez ÉKLA, chaque intervention est traitée avec rigueur et professionnalisme. Résidentiel ou commercial, on s'adapte à vos besoins pour un résultat toujours impeccable.</p>
+          <div class="about-pills">
+            <span class="pill">Résidentiel</span>
+            <span class="pill">Commercial</span>
+            <span class="pill">Ponctuel</span>
+            <span class="pill">Contrat régulier</span>
+          </div>
+          <div class="about-location">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Québec et les environs
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="section-eyebrow">À propos</p>
+        <h2 class="section-title">Un standard,<br>l'excellence.</h2>
+        <p class="section-sub">ÉKLA, c'est une équipe de professionnels passionnés par le travail bien fait. Que ce soit pour un lavage ponctuel ou un contrat d'entretien régulier, notre engagement reste le même : résultats sans compromis.</p>
+        <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="width: 2px; height: 48px; background: var(--cyan); flex-shrink: 0; margin-top: 4px;"></div>
+            <div>
+              <div style="font-weight: 600; margin-bottom: 4px;">Devis rapide</div>
+              <div style="font-size: 14px; color: var(--muted);">Réponse garantie sous 24h. Pas de frais cachés.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="width: 2px; height: 48px; background: var(--cyan); flex-shrink: 0; margin-top: 4px;"></div>
+            <div>
+              <div style="font-weight: 600; margin-bottom: 4px;">Équipement professionnel</div>
+              <div style="font-size: 14px; color: var(--muted);">Matériel adapté à chaque type de surface et d'intervention.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="width: 2px; height: 48px; background: var(--cyan); flex-shrink: 0; margin-top: 4px;"></div>
+            <div>
+              <div style="font-weight: 600; margin-bottom: 4px;">Satisfaction garantie</div>
+              <div style="font-size: 14px; color: var(--muted);">On ne quitte pas avant que vous soyez satisfait.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <div id="services" style="max-width: 1100px; margin: 0 auto; padding: 100px 48px;">
+    <div class="services-header">
+      <div>
+        <p class="section-eyebrow">Nos services</p>
+        <h2 class="section-title">Tout ce qui<br>touche au verre.</h2>
+      </div>
+      <a href="#devis" class="btn-primary">Obtenir un devis</a>
+    </div>
+    <div class="services-list">
+
+      <div class="service-row">
+        <div class="service-num">01</div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </div>
+          <div>
+            <div class="service-name">Vitres résidentielles</div>
+            <div class="service-desc">Intérieur & extérieur, sans traces — maisons, condos, appartements</div>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-num">02</div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg>
+          </div>
+          <div>
+            <div class="service-name">Vitrines commerciales</div>
+            <div class="service-desc">Entretien régulier ou ponctuel — boutiques, bureaux, restaurants</div>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-num">03</div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 8h18M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/><line x1="12" y1="8" x2="12" y2="18"/></svg>
+          </div>
+          <div>
+            <div class="service-name">Nettoyage de gouttières</div>
+            <div class="service-desc">Évite les blocages et infiltrations — printemps & automne</div>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-num">04</div>
+        <div class="service-body">
+          <div class="service-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+          </div>
+          <div>
+            <div class="service-name">Calfeutrage vitres & portes</div>
+            <div class="service-desc">Scelle l'air et l'eau, finit propre — résidentiel & commercial</div>
+          </div>
+        </div>
+        <div class="service-arrow">→</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DEVIS RAPIDE -->
+  <section id="devis" style="background: var(--dark); border-top: 1px solid var(--border);">
+    <div class="quote-inner">
+      <p class="section-eyebrow">Devis gratuit</p>
+      <h2 class="section-title">Réponse sous 24h,<br>sans engagement.</h2>
+      <p class="section-sub">Dites-nous ce dont vous avez besoin. On revient vers vous rapidement avec un prix clair et sans surprise.</p>
+
+      <div class="quote-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" placeholder="Jean" />
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" placeholder="Tremblay" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" placeholder="418 000-0000" />
+          </div>
+          <div class="form-group">
+            <label for="email">Courriel</label>
+            <input type="email" id="email" placeholder="jean@exemple.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Service désiré</label>
+          <select id="service">
+            <option value="" disabled selected>Choisir un service…</option>
+            <option>Vitres résidentielles</option>
+            <option>Vitrines commerciales</option>
+            <option>Nettoyage de gouttières</option>
+            <option>Calfeutrage vitres & portes</option>
+            <option>Plusieurs services</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Détails (optionnel)</label>
+          <textarea id="message" placeholder="Type de bâtiment, nombre de fenêtres, accès difficile…"></textarea>
+        </div>
+        <div class="form-submit">
+          <button class="btn-primary" onclick="submitForm()" style="width: 100%; font-size: 15px; padding: 18px;">Envoyer ma demande</button>
+        </div>
+        <p class="form-note">✓ Devis gratuit &nbsp;·&nbsp; ✓ Réponse <span>sous 24h</span> &nbsp;·&nbsp; ✓ Aucun engagement</p>
+        <div class="form-success" id="formSuccess">✓ Demande envoyée ! On vous répond sous 24h.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div id="contact" style="max-width: 1100px; margin: 0 auto; padding: 100px 48px;">
+    <p class="section-eyebrow">Contact</p>
+    <h2 class="section-title">On est là pour vous.</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-label">Zone desservie</div>
+          <div class="contact-item-value">Québec & environs</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-value"><a href="https://instagram.com/ekla.vitre" target="_blank">@ekla.vitre</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Délai de réponse</div>
+          <div class="contact-item-value">Sous 24 heures</div>
+        </div>
+        <div class="contact-social">
+          <a href="https://instagram.com/ekla.vitre" target="_blank" class="social-link" title="Instagram">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="contact-cta-box">
+        <p class="section-eyebrow">Prêt à commencer?</p>
+        <h3 class="section-title">Obtenez votre devis gratuit.</h3>
+        <p class="section-sub">Simple, rapide et sans engagement. On s'occupe du reste.</p>
+        <a href="#devis" class="btn-primary">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">ÉKLA<span>/</span></div>
+    <p class="footer-copy">© 2026 ÉKLA. Tous droits réservés.</p>
+    <ul class="footer-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#devis">Devis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    function submitForm() {
+      const prenom = document.getElementById('prenom').value.trim();
+      const tel = document.getElementById('tel').value.trim();
+      const service = document.getElementById('service').value;
+      if (!prenom || !tel || !service) {
+        alert('Veuillez remplir au minimum votre prénom, téléphone et le service désiré.');
+        return;
+      }
+      document.getElementById('formSuccess').style.display = 'block';
+      document.querySelector('.quote-form button').disabled = true;
+      document.querySelector('.quote-form button').textContent = 'Demande envoyée ✓';
+      document.querySelector('.quote-form button').style.opacity = '0.6';
+    }
+
+    // Smooth active nav highlight
+    const sections = document.querySelectorAll('section, [id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      document.querySelectorAll('[id]').forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--cyan)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
